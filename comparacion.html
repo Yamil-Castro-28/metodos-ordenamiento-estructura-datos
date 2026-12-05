@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Comparación de algoritmos internos y externos de ordenamiento."><title>Comparación | Métodos de ordenamiento</title><link rel="stylesheet" href="styles.css"></head>
+<body data-page="comparacion"><main id="contenido">
+  <section class="hero topic-hero"><div class="container hero-grid"><div><span class="eyebrow">Síntesis</span><h1><span class="gradient-text">No existe un método perfecto</span></h1><p class="lede">La elección depende del tamaño, la memoria disponible, el tipo de clave, el orden previo y si los elementos iguales deben conservar su posición relativa.</p></div><aside class="topic-index"><strong>Antes de elegir</strong><ol><li>¿Los datos caben en RAM?</li><li>¿Qué tipo de clave se ordena?</li><li>¿Importa la estabilidad?</li></ol></aside></div></section>
+
+  <section class="section-tight"><div class="container"><div class="section-heading reveal"><span class="eyebrow">Ordenamiento interno</span><h2>Comparación rápida</h2><p>Los costos muestran el crecimiento asintótico. El rendimiento real también depende de la implementación y la entrada.</p></div><div class="table-wrap reveal"><table><thead><tr><th>Método</th><th>Idea principal</th><th>Promedio</th><th>Peor caso</th><th>Memoria extra</th><th>Estable</th></tr></thead><tbody>
+    <tr><td>Burbuja</td><td>Comparar vecinos</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td><span class="tag tag-green">Sí</span></td></tr>
+    <tr><td>Quicksort</td><td>Particionar por pivote</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n) promedio</td><td><span class="tag tag-orange">No usualmente</span></td></tr>
+    <tr><td>ShellSort</td><td>Inserción con intervalos</td><td>Depende de gaps</td><td>O(n²) con gaps simples</td><td>O(1)</td><td><span class="tag tag-orange">No</span></td></tr>
+    <tr><td>Radix LSD</td><td>Distribuir por dígitos</td><td>O(d(n+b))</td><td>O(d(n+b))</td><td>O(n+b)</td><td><span class="tag tag-green">Sí*</span></td></tr>
+  </tbody></table></div><p style="color:var(--muted);margin-top:12px">* Radix LSD es estable cuando la distribución usada en cada posición también lo es.</p></div></section>
+
+  <section class="section section-alt"><div class="container"><div class="section-heading reveal"><span class="eyebrow">Ordenamiento externo</span><h2>La diferencia está en las corridas</h2></div><div class="table-wrap reveal"><table><thead><tr><th>Método</th><th>Qué recibe</th><th>Cómo avanza</th><th>Qué aprovecha</th><th>Función en el proceso</th></tr></thead><tbody>
+    <tr><td>Intercalación</td><td>Dos o más corridas ordenadas</td><td>Elige el menor disponible</td><td>Orden de cada entrada</td><td>Operación central</td></tr>
+    <tr><td>Mezcla directa</td><td>Corridas de tamaño fijo</td><td>Duplica 1, 2, 4, 8…</td><td>Estructura predecible</td><td>Algoritmo completo</td></tr>
+    <tr><td>Mezcla natural</td><td>Corridas detectadas</td><td>Combina tramos existentes</td><td>Orden previo del archivo</td><td>Algoritmo adaptable</td></tr>
+  </tbody></table></div></div></section>
+
+  <section class="section"><div class="container"><div class="section-heading reveal"><span class="eyebrow">Decisión guiada</span><h2>Elige el escenario</h2><p>La sugerencia no reemplaza medir una implementación real, pero ayuda a justificar una decisión en la exposición.</p></div><div class="choice-panel reveal" data-demo="choice"><div class="choice-options">
+    <button class="choice-button" type="button" data-choice="small" aria-pressed="false"><strong>Lista pequeña y prioridad didáctica</strong><br><span style="color:var(--muted)">Quiero ver claramente cada intercambio.</span></button>
+    <button class="choice-button" type="button" data-choice="general" aria-pressed="false"><strong>Arreglo general en memoria</strong><br><span style="color:var(--muted)">Busco buen rendimiento esperado.</span></button>
+    <button class="choice-button" type="button" data-choice="memory" aria-pressed="false"><strong>Poca memoria auxiliar</strong><br><span style="color:var(--muted)">Acepto que no sea estable.</span></button>
+    <button class="choice-button" type="button" data-choice="digits" aria-pressed="false"><strong>Claves enteras o posicionales</strong><br><span style="color:var(--muted)">Puedo distribuir por dígitos.</span></button>
+    <button class="choice-button" type="button" data-choice="disk" aria-pressed="false"><strong>Archivo mayor que la RAM</strong><br><span style="color:var(--muted)">El costo de entrada/salida domina.</span></button>
+    <button class="choice-button" type="button" data-choice="ordered" aria-pressed="false"><strong>Archivo con tramos ordenados</strong><br><span style="color:var(--muted)">Quiero aprovechar su estructura actual.</span></button>
+  </div><div class="card choice-result" aria-live="polite"><div><span class="eyebrow">Resultado</span><strong>Selecciona un escenario</strong><p>La recomendación aparecerá aquí.</p></div></div></div></div></section>
+
+  <section class="section section-alt"><div class="container"><div class="section-heading reveal"><span class="eyebrow">Preguntas de repaso</span><h2>Lo que conviene poder explicar</h2></div><div class="grid-3"><article class="card reveal"><h3>¿Por qué Quicksort puede degradarse?</h3><p>Porque pivotes extremos generan particiones desequilibradas y demasiados niveles recursivos.</p></article><article class="card reveal"><h3>¿Por qué Radix necesita estabilidad?</h3><p>Para que una nueva posición no destruya el orden obtenido con posiciones anteriores.</p></article><article class="card reveal"><h3>¿Por qué mezclar en disco?</h3><p>Porque permite recorridos secuenciales y evita cargar el archivo completo en memoria.</p></article></div></div></section>
+
+  <section class="next-topic"><div class="container next-card reveal"><div><span class="eyebrow">Consulta</span><h2>Fuentes y referencias</h2><p>Documentación académica utilizada para validar definiciones y propiedades.</p></div><a class="button button-primary" href="fuentes.html">Abrir fuentes</a></div></section>
+</main><script src="site.js"></script></body></html>
+

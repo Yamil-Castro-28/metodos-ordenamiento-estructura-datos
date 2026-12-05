@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explicación visual del algoritmo de ordenamiento Burbuja."><title>Burbuja | Métodos de ordenamiento</title><link rel="stylesheet" href="styles.css"></head>
+<body data-page="internos"><main id="contenido">
+  <section class="hero topic-hero"><div class="container hero-grid">
+    <div><span class="eyebrow">5.1.1 · Ordenamiento interno</span><h1><span class="gradient-text">Burbuja</span></h1><p class="lede">Compara elementos vecinos y los intercambia cuando están en el orden incorrecto. En cada pasada, el mayor de los elementos pendientes “sube” hasta el final.</p>
+      <div class="metric-grid"><div class="metric"><span class="metric-label">Mejor caso</span><span class="metric-value">O(n)</span></div><div class="metric"><span class="metric-label">Promedio</span><span class="metric-value">O(n²)</span></div><div class="metric"><span class="metric-label">Memoria</span><span class="metric-value">O(1)</span></div><div class="metric"><span class="metric-label">Estable</span><span class="metric-value">Sí</span></div></div>
+    </div>
+    <aside class="topic-index"><strong>Idea en una frase</strong><ol><li>Compara dos vecinos.</li><li>Intercambia si el izquierdo es mayor.</li><li>Repite hasta no realizar cambios.</li></ol></aside>
+  </div></section>
+
+  <section class="section-tight"><div class="container"><div class="demo reveal" data-demo="bubble">
+    <div class="demo-top"><div><span class="eyebrow">Demostración</span><h2>Haz una comparación a la vez</h2><p>Observa cómo el valor mayor de cada pasada termina en la zona ya ordenada.</p></div><span class="demo-counter">Pasada 1</span></div>
+    <div class="array-stage" aria-live="polite"></div><p class="demo-message" aria-live="polite"></p>
+    <div class="demo-controls"><button class="button button-primary" data-action="next" type="button">Siguiente comparación</button><button class="button button-ghost" data-action="reset" type="button">Reiniciar</button></div>
+  </div></div></section>
+
+  <section class="section"><div class="container grid-2">
+    <div class="reveal"><div class="section-heading"><span class="eyebrow">Cómo funciona</span><h2>Una pasada no ordena todo</h2></div><ol class="step-list"><li><div><strong>Empieza a la izquierda</strong>Se toman los elementos de las posiciones 0 y 1.</div></li><li><div><strong>Compara e intercambia</strong>Si el primero es mayor, ambos cambian de lugar.</div></li><li><div><strong>Avanza una posición</strong>Se compara el segundo con el tercero, luego el tercero con el cuarto.</div></li><li><div><strong>Reduce la zona pendiente</strong>El último valor de la pasada ya no necesita volver a compararse.</div></li></ol></div>
+    <div class="reveal"><span class="eyebrow">Pseudocódigo</span><pre class="code-block"><span class="kw">para</span> fin ← n − 1 <span class="kw">hasta</span> 1
+  huboCambio ← falso
+  <span class="kw">para</span> i ← 0 <span class="kw">hasta</span> fin − 1
+    <span class="kw">si</span> A[i] &gt; A[i + 1]
+      <span class="fn">intercambiar</span>(A[i], A[i + 1])
+      huboCambio ← verdadero
+  <span class="kw">si no</span> huboCambio
+    terminar <span class="cm">// ya está ordenado</span></pre>
+      <div class="callout" style="margin-top:18px"><strong>Optimización importante:</strong><p>Si una pasada completa no hace intercambios, el arreglo ya está ordenado. Esa comprobación produce el mejor caso O(n).</p></div>
+    </div>
+  </div></section>
+
+  <section class="section section-alt"><div class="container"><div class="section-heading reveal"><span class="eyebrow">Evaluación</span><h2>¿Cuándo tiene sentido?</h2></div><div class="grid-3"><article class="card reveal"><h3>Ventaja</h3><p>Es fácil de implementar, explicar y seguir paso por paso.</p></article><article class="card reveal"><h3>Limitación</h3><p>Realiza demasiadas comparaciones y movimientos cuando la lista crece.</p></article><article class="card reveal"><h3>Uso razonable</h3><p>Aprendizaje, listas muy pequeñas o verificación de una lista casi ordenada.</p></article></div></div></section>
+
+  <section class="next-topic"><div class="container next-card reveal"><div><span class="eyebrow">Siguiente método</span><h2>5.1.2 Quicksort</h2><p>Del intercambio local a la estrategia de dividir el problema.</p></div><a class="button button-primary" href="quicksort.html">Abrir Quicksort</a></div></section>
+</main><script src="site.js"></script></body></html>
+

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Introducción al ordenamiento externo y al uso de corridas."><title>Ordenamiento externo | Métodos de ordenamiento</title><link rel="stylesheet" href="styles.css"></head>
+<body data-page="externos"><main id="contenido">
+  <section class="hero topic-hero"><div class="container hero-grid">
+    <div><span class="eyebrow">5.2 · Algoritmos externos</span><h1><span class="gradient-text">Ordenar más de lo que cabe en RAM</span></h1><p class="lede">Cuando el archivo es mayor que la memoria disponible, el algoritmo trabaja por bloques. El objetivo ya no es solamente reducir comparaciones: también debe evitar accesos innecesarios al almacenamiento.</p>
+      <div class="button-row"><a class="button button-primary" href="#fases">Ver las fases</a><a class="button button-secondary" href="intercalacion.html">Ir a intercalación</a></div>
+    </div><aside class="topic-index"><strong>Términos esenciales</strong><ol><li><strong>Bloque:</strong> unidad de lectura o escritura.</li><li><strong>Corrida:</strong> tramo ordenado.</li><li><strong>Intercalar:</strong> combinar corridas ordenadas.</li></ol></aside>
+  </div></section>
+
+  <section class="section-tight" id="fases"><div class="container"><div class="demo reveal" data-demo="external">
+    <div class="demo-top"><div><span class="eyebrow">Modelo general</span><h2>Del disco a una salida ordenada</h2><p>Avanza por las tres fases para ver el flujo básico de un ordenamiento externo por mezcla.</p></div><span class="demo-counter">Fase 1 / 3</span></div>
+    <div class="disk-diagram">
+      <div class="disk-box" data-phase><h3>Archivo original</h3><p>Datos desordenados en almacenamiento secundario.</p><div class="block-grid"><span class="block">8</span><span class="block">3</span><span class="block">7</span><span class="block">1</span><span class="block">6</span><span class="block">2</span><span class="block">9</span><span class="block">4</span></div></div>
+      <div class="diagram-transfer" aria-hidden="true">⇄</div>
+      <div class="memory-box" data-phase><h3>Memoria principal</h3><p>Solo entran algunos bloques; aquí se ordena cada grupo.</p><div class="block-grid"><span class="block">1</span><span class="block">3</span><span class="block">7</span><span class="block">8</span></div></div>
+    </div>
+    <div class="run-stage" data-phase><div class="run-row"><span class="run-label">Corridas</span><span class="run"><span>1</span><span>3</span><span>7</span><span>8</span></span><span class="run"><span>2</span><span>4</span><span>6</span><span>9</span></span></div></div>
+    <p class="demo-message" aria-live="polite"></p><div class="demo-controls"><button class="button button-primary" data-action="next" type="button">Siguiente fase</button><button class="button button-ghost" data-action="reset" type="button">Reiniciar</button></div>
+  </div></div></section>
+
+  <section class="section"><div class="container"><div class="section-heading reveal"><span class="eyebrow">La diferencia decisiva</span><h2>CPU rápida, almacenamiento más lento</h2><p>Leer o escribir muchos bloques suele costar más que comparar dos claves en RAM. Por eso se prefieren recorridos secuenciales y corridas grandes.</p></div><div class="grid-3"><article class="card reveal"><span class="card-number">01</span><h3>Generar corridas</h3><p>Se cargan tantos datos como caben, se ordenan internamente y se escriben como una corrida.</p></article><article class="card reveal"><span class="card-number">02</span><h3>Intercalar</h3><p>Se leen los primeros valores de varias corridas y se escribe siempre el menor.</p></article><article class="card reveal"><span class="card-number">03</span><h3>Repetir</h3><p>Las corridas resultantes vuelven a combinarse hasta quedar una sola.</p></article></div></div></section>
+
+  <section class="section section-alt"><div class="container grid-2"><div class="reveal"><div class="section-heading"><span class="eyebrow">Ejemplo de capacidad</span><h2>1 GB de RAM, 20 GB de datos</h2><p>No se intenta cargar todo el archivo. Se forman porciones ordenadas de hasta 1 GB y después se fusionan.</p></div><div class="callout"><strong>La idea central:</strong><p>El algoritmo externo transforma un problema enorme en varios trabajos internos manejables y una fase de intercalación secuencial.</p></div></div><div class="card reveal"><div class="concept-line"><span class="concept-icon">RAM</span><div><h3>Ordenamiento interno</h3><p>Procesa cada porción disponible.</p></div></div><div class="concept-line"><span class="concept-icon">SSD</span><div><h3>Almacenamiento</h3><p>Conserva corridas y archivos intermedios.</p></div></div><div class="concept-line"><span class="concept-icon">I/O</span><div><h3>Entrada y salida</h3><p>Es el costo que se intenta minimizar.</p></div></div></div></div></section>
+
+  <section class="next-topic"><div class="container next-card reveal"><div><span class="eyebrow">Siguiente tema</span><h2>5.2.1 Intercalación</h2><p>La operación que hace posibles las mezclas externas.</p></div><a class="button button-primary" href="intercalacion.html">Abrir intercalación</a></div></section>
+</main><script src="site.js"></script></body></html>
+

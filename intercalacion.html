@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explicación visual de la intercalación de secuencias ordenadas."><title>Intercalación | Métodos de ordenamiento</title><link rel="stylesheet" href="styles.css"></head>
+<body data-page="externos"><main id="contenido">
+  <section class="hero topic-hero"><div class="container hero-grid">
+    <div><span class="eyebrow">5.2.1 · Ordenamiento externo</span><h1><span class="gradient-text">Intercalación</span></h1><p class="lede">Toma dos secuencias ya ordenadas y produce una sola salida ordenada. Solo necesita observar el primer elemento pendiente de cada entrada.</p>
+      <div class="metric-grid"><div class="metric"><span class="metric-label">Entradas</span><span class="metric-value">Ordenadas</span></div><div class="metric"><span class="metric-label">Tiempo</span><span class="metric-value">O(n + m)</span></div><div class="metric"><span class="metric-label">Recorrido</span><span class="metric-value">Secuencial</span></div><div class="metric"><span class="metric-label">Resultado</span><span class="metric-value">Una corrida</span></div></div>
+    </div><aside class="topic-index"><strong>Condición previa</strong><ol><li>Cada entrada debe estar ordenada.</li><li>Se elige el menor disponible.</li><li>El archivo elegido avanza.</li></ol></aside>
+  </div></section>
+
+  <section class="section-tight"><div class="container"><div class="demo reveal" data-demo="merge">
+    <div class="demo-top"><div><span class="eyebrow">Demostración</span><h2>Combina dos archivos</h2><p>Los valores atenuados ya fueron consumidos. La salida crece de izquierda a derecha.</p></div><span class="demo-counter">0 / 6</span></div>
+    <div class="run-stage" aria-live="polite"></div><p class="demo-message" aria-live="polite"></p>
+    <div class="demo-controls"><button class="button button-primary" data-action="next" type="button">Elegir el menor</button><button class="button button-ghost" data-action="reset" type="button">Reiniciar</button></div>
+  </div></div></section>
+
+  <section class="section"><div class="container grid-2"><div class="reveal"><div class="section-heading"><span class="eyebrow">Paso a paso</span><h2>Dos entradas, un criterio</h2></div><ol class="step-list"><li><div><strong>Abre las entradas</strong>Se mantiene un apuntador al primer elemento pendiente de A y B.</div></li><li><div><strong>Compara</strong>El menor de ambos valores se escribe en la salida.</div></li><li><div><strong>Avanza una entrada</strong>Solo se mueve el apuntador de donde salió el valor.</div></li><li><div><strong>Vacía lo restante</strong>Si una entrada termina, el resto de la otra se copia directamente.</div></li></ol></div>
+    <div class="reveal"><span class="eyebrow">Pseudocódigo</span><pre class="code-block">i ← 0, j ← 0
+<span class="kw">mientras</span> i &lt; n y j &lt; m
+  <span class="kw">si</span> A[i] ≤ B[j]
+    escribir A[i]; i ← i + 1
+  <span class="kw">si no</span>
+    escribir B[j]; j ← j + 1
+copiar elementos restantes de A
+copiar elementos restantes de B</pre><div class="callout" style="margin-top:18px"><strong>Por qué es lineal:</strong><p>Cada elemento se lee una vez y se escribe una vez. Nunca es necesario retroceder para buscar un valor menor.</p></div></div>
+  </div></section>
+
+  <section class="section section-alt"><div class="container"><div class="section-heading reveal"><span class="eyebrow">Papel en el tema</span><h2>Operación, no siempre algoritmo completo</h2><p>La intercalación explica cómo combinar corridas. La mezcla directa y la natural agregan reglas para decidir cuáles corridas existen y en qué orden se combinan.</p></div></div></section>
+
+  <section class="next-topic"><div class="container next-card reveal"><div><span class="eyebrow">Siguiente método</span><h2>5.2.2 Mezcla directa</h2><p>Corridas de tamaño conocido que se duplican en cada pasada.</p></div><a class="button button-primary" href="mezcla-directa.html">Abrir mezcla directa</a></div></section>
+</main><script src="site.js"></script></body></html>
+

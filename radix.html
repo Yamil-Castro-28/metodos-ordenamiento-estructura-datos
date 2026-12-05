@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explicación visual de Radix Sort."><title>Radix | Métodos de ordenamiento</title><link rel="stylesheet" href="styles.css"></head>
+<body data-page="internos"><main id="contenido">
+  <section class="hero topic-hero"><div class="container hero-grid">
+    <div><span class="eyebrow">5.1.4 · Ordenamiento interno</span><h1><span class="gradient-text">Radix</span></h1><p class="lede">Ordena claves por posiciones: unidades, decenas, centenas… En cada pasada distribuye los valores en cubos y los reúne conservando el orden anterior.</p>
+      <div class="metric-grid"><div class="metric"><span class="metric-label">Tipo</span><span class="metric-value">No comparativo</span></div><div class="metric"><span class="metric-label">Tiempo</span><span class="metric-value">O(d(n+b))</span></div><div class="metric"><span class="metric-label">Base decimal</span><span class="metric-value">10 cubos</span></div><div class="metric"><span class="metric-label">Estable</span><span class="metric-value">Sí, con reparto estable</span></div></div>
+    </div><aside class="topic-index"><strong>Variables del costo</strong><ol><li><strong>d:</strong> número de posiciones.</li><li><strong>n:</strong> cantidad de claves.</li><li><strong>b:</strong> tamaño de la base.</li></ol></aside>
+  </div></section>
+
+  <section class="section-tight"><div class="container"><div class="demo reveal" data-demo="radix">
+    <div class="demo-top"><div><span class="eyebrow">Demostración LSD</span><h2>De la posición menos significativa</h2><p>Este ejemplo decimal comienza en las unidades y termina en las centenas.</p></div><span class="demo-counter">Unidades</span></div>
+    <div class="array-stage" aria-live="polite"></div><div class="bucket-grid" aria-label="Cubos del cero al nueve"></div><p class="demo-message" aria-live="polite"></p>
+    <div class="demo-controls"><button class="button button-primary" data-action="next" type="button">Distribuir y reunir</button><button class="button button-ghost" data-action="reset" type="button">Reiniciar</button></div>
+  </div></div></section>
+
+  <section class="section"><div class="container grid-2">
+    <div class="reveal"><div class="section-heading"><span class="eyebrow">Proceso LSD</span><h2>El orden previo debe conservarse</h2><p>LSD significa <em>least significant digit</em>: se comienza por el dígito de menor peso.</p></div><ol class="step-list"><li><div><strong>Unidades</strong>Cada número entra al cubo indicado por su último dígito.</div></li><li><div><strong>Recolección estable</strong>Se recorren los cubos del 0 al 9 sin alterar el orden interno.</div></li><li><div><strong>Siguiente posición</strong>Se repite con decenas, centenas y las posiciones necesarias.</div></li><li><div><strong>Fin</strong>Después de la posición más significativa, el conjunto queda ordenado.</div></li></ol></div>
+    <div class="reveal"><span class="eyebrow">Pseudocódigo</span><pre class="code-block">divisor ← 1
+<span class="kw">mientras</span> máximo / divisor &gt; 0
+  crear cubos 0..9
+  <span class="kw">para cada</span> valor en A
+    dígito ← (valor / divisor) módulo 10
+    agregar valor al cubo[dígito]
+  A ← concatenar cubos 0..9
+  divisor ← divisor × 10</pre>
+      <div class="callout-warning callout" style="margin-top:18px"><strong>Condición esencial:</strong><p>Si la distribución de cada pasada no es estable, una posición nueva puede destruir el orden conseguido por las posiciones anteriores.</p></div>
+    </div>
+  </div></section>
+
+  <section class="section section-alt"><div class="container"><div class="section-heading reveal"><span class="eyebrow">Alcance</span><h2>No sirve igual para cualquier dato</h2></div><div class="grid-3"><article class="card reveal"><h3>Funciona bien</h3><p>Enteros, identificadores y cadenas con posiciones claramente procesables.</p></article><article class="card reveal"><h3>Necesita adaptación</h3><p>Números negativos, longitudes variables y alfabetos distintos requieren reglas adicionales.</p></article><article class="card reveal"><h3>Intercambio</h3><p>Puede ahorrar comparaciones, pero necesita espacio para cubos o conteos auxiliares.</p></article></div></div></section>
+
+  <section class="next-topic"><div class="container next-card reveal"><div><span class="eyebrow">Siguiente bloque</span><h2>5.2 Ordenamiento externo</h2><p>¿Qué cambia cuando el archivo ya no cabe completo en memoria?</p></div><a class="button button-primary" href="externos.html">Abrir ordenamiento externo</a></div></section>
+</main><script src="site.js"></script></body></html>

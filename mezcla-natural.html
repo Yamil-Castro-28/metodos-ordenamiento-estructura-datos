@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explicación visual de la mezcla natural."><title>Mezcla natural | Métodos de ordenamiento</title><link rel="stylesheet" href="styles.css"></head>
+<body data-page="externos"><main id="contenido">
+  <section class="hero topic-hero"><div class="container hero-grid">
+    <div><span class="eyebrow">5.2.3 · Ordenamiento externo</span><h1><span class="gradient-text">Mezcla natural</span></h1><p class="lede">Recorre el archivo y detecta corridas que ya están en orden ascendente. Luego intercala esas corridas por pares, sin imponerles un tamaño fijo.</p>
+      <div class="metric-grid"><div class="metric"><span class="metric-label">Corridas</span><span class="metric-value">Detectadas</span></div><div class="metric"><span class="metric-label">Ventaja</span><span class="metric-value">Aprovecha orden</span></div><div class="metric"><span class="metric-label">Base</span><span class="metric-value">Intercalación</span></div><div class="metric"><span class="metric-label">Mejor entrada</span><span class="metric-value">Casi ordenada</span></div></div>
+    </div><aside class="topic-index"><strong>Señal de nueva corrida</strong><ol><li>Se leen dos valores consecutivos.</li><li>Si el siguiente es menor, termina la corrida.</li><li>El siguiente valor inicia otra.</li></ol></aside>
+  </div></section>
+
+  <section class="section-tight"><div class="container"><div class="demo reveal" data-demo="natural">
+    <div class="demo-top"><div><span class="eyebrow">Demostración</span><h2>Detecta antes de mezclar</h2><p>La entrada contiene tres corridas naturales: [2,5,8], [1,4,7] y [3,6].</p></div><span class="demo-counter">3 corridas</span></div>
+    <div class="run-stage" aria-live="polite"></div><p class="demo-message" aria-live="polite"></p>
+    <div class="demo-controls"><button class="button button-primary" data-action="next" type="button">Intercalar corridas</button><button class="button button-ghost" data-action="reset" type="button">Reiniciar</button></div>
+  </div></div></section>
+
+  <section class="section"><div class="container grid-2"><div class="reveal"><div class="section-heading"><span class="eyebrow">Adaptación a la entrada</span><h2>El archivo define las corridas</h2></div><ol class="step-list"><li><div><strong>Explorar</strong>Se lee secuencialmente mientras cada valor sea mayor o igual al anterior.</div></li><li><div><strong>Cortar</strong>Cuando el orden disminuye, termina una corrida e inicia otra.</div></li><li><div><strong>Intercalar por pares</strong>Las corridas detectadas se combinan para formar otras más largas.</div></li><li><div><strong>Volver a detectar</strong>Se repite hasta que un recorrido encuentre una sola corrida.</div></li></ol></div>
+    <div class="reveal"><span class="eyebrow">Pseudocódigo conceptual</span><pre class="code-block"><span class="kw">repetir</span>
+  corridas ← <span class="fn">detectarCorridas</span>(archivo)
+  <span class="kw">si</span> cantidad(corridas) = 1
+    terminar
+  salida ← archivo vacío
+  <span class="kw">para</span> cada par de corridas
+    <span class="fn">intercalar</span>(par, salida)
+  archivo ← salida</pre><div class="callout" style="margin-top:18px"><strong>Entrada parcialmente ordenada:</strong><p>Si desde el inicio existen pocas corridas largas, la mezcla natural puede necesitar menos pasadas que la mezcla directa.</p></div></div>
+  </div></section>
+
+  <section class="section section-alt"><div class="container"><div class="section-heading reveal"><span class="eyebrow">Contraste final</span><h2>Directa vs. natural</h2></div><div class="table-wrap reveal"><table><thead><tr><th>Criterio</th><th>Mezcla directa</th><th>Mezcla natural</th></tr></thead><tbody><tr><td>Corrida inicial</td><td>Tamaño 1</td><td>Tramo ascendente existente</td></tr><tr><td>Tamaño siguiente</td><td>Se duplica</td><td>Depende de las corridas combinadas</td></tr><tr><td>Aprovecha orden previo</td><td>No</td><td>Sí</td></tr><tr><td>Control</td><td>Más predecible</td><td>Más adaptable</td></tr></tbody></table></div></div></section>
+
+  <section class="next-topic"><div class="container next-card reveal"><div><span class="eyebrow">Cierre del recorrido</span><h2>Comparar los siete métodos</h2><p>Complejidad, memoria, estabilidad y escenario de uso en una sola vista.</p></div><a class="button button-primary" href="comparacion.html">Abrir comparación</a></div></section>
+</main><script src="site.js"></script></body></html>

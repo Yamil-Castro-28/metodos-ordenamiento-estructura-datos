@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explicación visual de la mezcla directa."><title>Mezcla directa | Métodos de ordenamiento</title><link rel="stylesheet" href="styles.css"></head>
+<body data-page="externos"><main id="contenido">
+  <section class="hero topic-hero"><div class="container hero-grid">
+    <div><span class="eyebrow">5.2.2 · Ordenamiento externo</span><h1><span class="gradient-text">Mezcla directa</span></h1><p class="lede">Considera inicialmente cada dato como una corrida de tamaño 1. En cada pasada intercala corridas vecinas y duplica el tamaño esperado: 1, 2, 4, 8…</p>
+      <div class="metric-grid"><div class="metric"><span class="metric-label">Patrón</span><span class="metric-value">Tamaño fijo</span></div><div class="metric"><span class="metric-label">Pasadas</span><span class="metric-value">⌈log₂ n⌉</span></div><div class="metric"><span class="metric-label">Base</span><span class="metric-value">Intercalación</span></div><div class="metric"><span class="metric-label">Estable</span><span class="metric-value">Sí</span></div></div>
+    </div><aside class="topic-index"><strong>Progresión</strong><ol><li>Corridas de 1 elemento.</li><li>Después 2, 4, 8…</li><li>Termina con una corrida de n.</li></ol></aside>
+  </div></section>
+
+  <section class="section-tight"><div class="container"><div class="demo reveal" data-demo="straight">
+    <div class="demo-top"><div><span class="eyebrow">Demostración</span><h2>Duplica el tamaño de corrida</h2><p>Cada clic intercala por pares las corridas de la pasada anterior.</p></div><span class="demo-counter">Tamaño 1</span></div>
+    <div class="run-stage" aria-live="polite"></div><p class="demo-message" aria-live="polite"></p>
+    <div class="demo-controls"><button class="button button-primary" data-action="next" type="button">Ejecutar pasada</button><button class="button button-ghost" data-action="reset" type="button">Reiniciar</button></div>
+  </div></div></section>
+
+  <section class="section"><div class="container grid-2"><div class="reveal"><div class="section-heading"><span class="eyebrow">Estructura</span><h2>El tamaño de cada bloque ya se conoce</h2></div><ol class="step-list"><li><div><strong>Distribución lógica</strong>Se identifican pares de corridas del tamaño actual.</div></li><li><div><strong>Intercalación</strong>Cada par se combina en una corrida del doble de tamaño.</div></li><li><div><strong>Nueva pasada</strong>El tamaño se multiplica por 2 y se vuelve al inicio.</div></li><li><div><strong>Condición final</strong>Cuando el tamaño alcanza n, queda una sola secuencia ordenada.</div></li></ol></div>
+    <div class="reveal"><span class="eyebrow">Pseudocódigo</span><pre class="code-block">tamaño ← 1
+<span class="kw">mientras</span> tamaño &lt; n
+  inicio ← 0
+  <span class="kw">mientras</span> inicio &lt; n
+    izquierda ← corrida de tamaño
+    derecha ← corrida de tamaño
+    <span class="fn">intercalar</span>(izquierda, derecha)
+    inicio ← inicio + 2 × tamaño
+  tamaño ← 2 × tamaño</pre><div class="callout-warning callout" style="margin-top:18px"><strong>No aprovecha el orden inicial:</strong><p>Aunque el archivo ya contenga tramos largos ordenados, la mezcla directa comienza tratando cada elemento como una corrida individual.</p></div></div>
+  </div></section>
+
+  <section class="section section-alt"><div class="container"><div class="grid-3"><article class="card reveal"><h3>Predecible</h3><p>La longitud de corrida y el número máximo de pasadas son fáciles de calcular.</p></article><article class="card reveal"><h3>Secuencial</h3><p>Puede leer y escribir archivos de forma continua, apropiada para almacenamiento externo.</p></article><article class="card reveal"><h3>Comparación</h3><p>Frente a la mezcla natural, ignora corridas que ya existían en la entrada.</p></article></div></div></section>
+
+  <section class="next-topic"><div class="container next-card reveal"><div><span class="eyebrow">Siguiente método</span><h2>5.2.3 Mezcla natural</h2><p>Usar el orden que ya existe para empezar con corridas más largas.</p></div><a class="button button-primary" href="mezcla-natural.html">Abrir mezcla natural</a></div></section>
+</main><script src="site.js"></script></body></html>
+
